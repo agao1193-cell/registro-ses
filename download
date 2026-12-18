@@ -1,0 +1,4 @@
+# Datos de campo: nunca al repositorio
+*.gpkg
+*.zip
+medios/

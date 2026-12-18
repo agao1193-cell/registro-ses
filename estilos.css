@@ -1,0 +1,74 @@
+/* Estilos pensados para usar con una mano, al sol y con guantes si hace falta:
+   letra grande, botones altos y buen contraste. */
+:root {
+  --fondo: #f6f4ef;
+  --tinta: #1d2a2e;
+  --acento: #1f4e5f;
+  --suave: #d9e4e2;
+  --alerta: #9b2c1f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  background: var(--fondo);
+  color: var(--tinta);
+}
+header {
+  background: var(--acento);
+  color: white;
+  padding: .6rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 { font-size: 1.2rem; margin: 0; }
+.estado { margin: 0; font-size: .85rem; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: sticky; top: 0; z-index: 2;
+}
+nav button {
+  padding: .9rem .2rem;
+  border: 0;
+  background: var(--suave);
+  font-size: .95rem;
+}
+nav button.activa { background: white; font-weight: 700; border-bottom: 3px solid var(--acento); }
+main { padding: 1rem; max-width: 40rem; margin: auto; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+h2 { font-size: 1.15rem; margin-top: 0; }
+label { display: block; margin: .8rem 0; }
+input, select, textarea, button { font: inherit; }
+input:not([type=checkbox]), select, textarea {
+  display: block; width: 100%;
+  padding: .6rem;
+  margin-top: .25rem;
+  border: 1px solid #9aa9a6;
+  border-radius: 6px;
+  background: white;
+}
+fieldset { border: 1px solid #c3cfcc; border-radius: 8px; margin: 1rem 0; padding: .5rem .8rem; }
+fieldset[disabled] { opacity: .45; }
+fieldset.etica { border-color: var(--acento); border-width: 2px; }
+.casillas label { display: flex; gap: .5rem; align-items: center; margin: .4rem 0; }
+.casillas input { width: 1.4rem; height: 1.4rem; }
+button { padding: .7rem 1rem; border-radius: 6px; border: 1px solid var(--acento); background: white; }
+button.guardar { width: 100%; background: var(--acento); color: white; margin-top: 1rem; font-weight: 700; }
+.coords { display: block; margin-top: .4rem; font-size: .9rem; }
+.aviso { font-size: .85rem; color: #4a5a5d; }
+.aviso.error { color: var(--alerta); }
+details { margin: 1rem 0; }
+summary { font-weight: 700; padding: .4rem 0; }
+#lista-registros { padding-left: 1rem; font-size: .9rem; }
+#lista-registros li { margin: .4rem 0; }
+#lista-registros button { padding: .2rem .5rem; font-size: .8rem; margin-left: .4rem; }
+#mensaje {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  background: var(--tinta); color: white;
+  padding: .7rem 1rem; border-radius: 8px;
+  display: none; max-width: 90%;
+}

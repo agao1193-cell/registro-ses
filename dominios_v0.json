@@ -1,0 +1,146 @@
+{
+  "version": "0.1",
+  "fecha": "2026-12-18",
+  "nota": "Dominios del prototipo 0. Cada código (izquierda) es lo que se guarda; la etiqueta (derecha) es lo que se muestra. Cambiar una etiqueta es seguro; cambiar o borrar un código exige subir la versión.",
+  "dominios": {
+    "componente": {
+      "descripcion": "Componente de la vulnerabilidad",
+      "valores": {
+        "exposicion": "Exposición",
+        "sensibilidad": "Sensibilidad",
+        "capacidad_adaptativa": "Capacidad adaptativa"
+      }
+    },
+    "eje": {
+      "descripcion": "Eje de lectura de la vulnerabilidad",
+      "valores": {
+        "estructural": "Estructural",
+        "sociohidrologico": "Sociohidrológico",
+        "afectivo": "Afectivo"
+      }
+    },
+    "sentido": {
+      "descripcion": "Efecto leído sobre la vulnerabilidad",
+      "valores": {
+        "incrementa": "Incrementa",
+        "reduce": "Reduce",
+        "ambivalente": "Ambivalente",
+        "indeterminado": "Indeterminado"
+      }
+    },
+    "tipo_entidad": {
+      "descripcion": "Qué existe en el territorio",
+      "valores": {
+        "elemento_hidrico": "Elemento hídrico (pozo, manantial, arroyo, bordo)",
+        "infraestructura": "Infraestructura (red, planta, presa, pipa)",
+        "asentamiento": "Asentamiento (colonia, localidad, fraccionamiento)",
+        "actor_comunitario": "Actor comunitario (comité, ejido, asamblea, AC)",
+        "actor_institucional": "Actor institucional (CEA, Conagua, municipio)",
+        "actor_privado": "Actor privado (industria, inmobiliaria, agroindustria)",
+        "instrumento_normativo": "Instrumento normativo (decreto, veda, concesión, plan)",
+        "proyecto_colectivo": "Proyecto colectivo (huerto, captación, defensa territorial)",
+        "lugar_significativo": "Lugar significativo (carga afectiva, ritual, memoria)",
+        "otro": "Otro (describir en observaciones)"
+      }
+    },
+    "tipo_relacion": {
+      "descripcion": "Vínculo dirigido de origen a destino",
+      "valores": {
+        "extrae_de": "Extrae de",
+        "abastece_a": "Abastece a",
+        "degrada": "Degrada",
+        "regula": "Regula",
+        "concesiona": "Concesiona",
+        "disputa_con": "Disputa con",
+        "colabora_con": "Colabora con",
+        "depende_de": "Depende de",
+        "cuida": "Cuida",
+        "desplaza": "Desplaza",
+        "significa": "Significa"
+      }
+    },
+    "medio": {
+      "descripcion": "Soporte de la evidencia",
+      "valores": {
+        "foto": "Foto",
+        "video": "Video",
+        "audio": "Audio",
+        "documento": "Documento",
+        "nota_de_campo": "Nota de campo",
+        "croquis": "Croquis o cartografía participativa",
+        "medicion": "Medición"
+      }
+    },
+    "procedencia": {
+      "descripcion": "Cómo se obtuvo el dato",
+      "valores": {
+        "observacion_directa": "Observación directa",
+        "entrevista": "Entrevista",
+        "taller": "Taller",
+        "documento_oficial": "Documento oficial",
+        "documento_comunitario": "Documento comunitario",
+        "medicion_instrumental": "Medición instrumental",
+        "prensa": "Prensa",
+        "percepcion_remota": "Percepción remota"
+      }
+    },
+    "escala": {
+      "descripcion": "Escala de la evidencia (etiqueta, no jerarquía)",
+      "valores": {
+        "cuerpo": "Cuerpo",
+        "hogar": "Hogar",
+        "predio": "Predio",
+        "localidad": "Localidad",
+        "microcuenca": "Microcuenca",
+        "municipio": "Municipio",
+        "zona_metropolitana": "Zona metropolitana",
+        "acuifero": "Acuífero",
+        "estatal": "Estatal",
+        "nacional": "Nacional"
+      }
+    },
+    "consentimiento": {
+      "descripcion": "Estado del consentimiento",
+      "valores": {
+        "verbal": "Verbal",
+        "escrito": "Escrito",
+        "no_requerido": "No requerido (espacio o documento público)",
+        "retirado": "Retirado"
+      }
+    },
+    "acceso": {
+      "descripcion": "Quién puede ver la evidencia",
+      "valores": {
+        "publico": "Público",
+        "equipo": "Equipo",
+        "comunidad": "Comunidad",
+        "privado": "Privado"
+      }
+    },
+    "precision_ubicacion": {
+      "descripcion": "Cómo se registró la ubicación",
+      "valores": {
+        "precisa": "Precisa (GPS)",
+        "difuminada": "Difuminada a propósito",
+        "sin_ubicacion": "Sin ubicación"
+      }
+    },
+    "rol_autor": {
+      "descripcion": "Desde dónde se hace la lectura",
+      "valores": {
+        "investigadora": "Investigadora",
+        "estudiante": "Estudiante",
+        "comunidad": "Comunidad",
+        "asociacion_civil": "Asociación civil",
+        "otro": "Otro"
+      }
+    },
+    "momento": {
+      "descripcion": "Dónde se hizo la lectura",
+      "valores": {
+        "campo_preliminar": "Campo (preliminar)",
+        "escritorio": "Escritorio"
+      }
+    }
+  }
+}

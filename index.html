@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e5f">
+  <title>Registro SES · prototipo 0</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Registro SES</h1>
+    <p id="estado-red" class="estado"></p>
+  </header>
+
+  <!-- Navegación entre pantallas -->
+  <nav>
+    <button data-pantalla="p-entidad" class="activa">Entidad</button>
+    <button data-pantalla="p-evidencia">Evidencia</button>
+    <button data-pantalla="p-relacion">Relación</button>
+    <button data-pantalla="p-registros">Registros</button>
+  </nav>
+
+  <main>
+    <!-- ================= ENTIDAD ================= -->
+    <section id="p-entidad" class="pantalla activa">
+      <h2>Nueva entidad</h2>
+      <form id="f-entidad">
+        <label>Nombre <input name="nombre" required></label>
+        <label>Tipo de entidad <select name="tipo_entidad" data-dominio="tipo_entidad" required></select></label>
+        <label>Observaciones <textarea name="observaciones" rows="2"></textarea></label>
+        <fieldset class="ubicacion">
+          <legend>Ubicación</legend>
+          <select name="precision_ubicacion" data-dominio="precision_ubicacion" required></select>
+          <button type="button" class="b-gps">Tomar GPS</button>
+          <output class="coords">Sin coordenadas</output>
+        </fieldset>
+        <button type="submit" class="guardar">Guardar entidad</button>
+      </form>
+    </section>
+
+    <!-- ================= EVIDENCIA ================= -->
+    <section id="p-evidencia" class="pantalla">
+      <h2>Nueva evidencia</h2>
+      <form id="f-evidencia">
+        <!-- El consentimiento va primero: sin él, el resto del formulario no se activa -->
+        <fieldset class="etica">
+          <legend>Ética</legend>
+          <label>Consentimiento <select name="consentimiento" data-dominio="consentimiento" required></select></label>
+          <label>Acceso <select name="acceso" data-dominio="acceso" required></select></label>
+        </fieldset>
+
+        <fieldset id="resto-evidencia" disabled>
+          <label>Medio <select name="medio" data-dominio="medio" required></select></label>
+          <label>Archivo <input type="file" name="archivo"></label>
+          <p class="aviso" id="aviso-archivo"></p>
+          <label>Descripción <textarea name="descripcion" rows="2"></textarea></label>
+          <label>Procedencia <select name="procedencia" data-dominio="procedencia" required></select></label>
+
+          <fieldset>
+            <legend>Entidades a las que se refiere</legend>
+            <div id="lista-entidades" class="casillas"><em>Aún no hay entidades.</em></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Escalas</legend>
+            <div class="casillas" data-casillas="escala"></div>
+          </fieldset>
+
+          <fieldset class="ubicacion">
+            <legend>Ubicación de la captura</legend>
+            <select name="precision_ubicacion" data-dominio="precision_ubicacion" required></select>
+            <button type="button" class="b-gps">Tomar GPS</button>
+            <output class="coords">Sin coordenadas</output>
+          </fieldset>
+
+          <details>
+            <summary>Lectura preliminar (opcional)</summary>
+            <label>Componente <select name="componente" data-dominio="componente" data-opcional></select></label>
+            <label>Eje <select name="eje" data-dominio="eje" data-opcional></select></label>
+            <label>Sentido <select name="sentido" data-dominio="sentido" data-opcional></select></label>
+            <label>Códigos emergentes <textarea name="codigos_emergentes" rows="2" placeholder="Lo que el dominio aún no nombra"></textarea></label>
+            <label>Rol de quien lee <select name="rol_autor" data-dominio="rol_autor" data-opcional></select></label>
+          </details>
+
+          <button type="submit" class="guardar">Guardar evidencia</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- ================= RELACIÓN ================= -->
+    <section id="p-relacion" class="pantalla">
+      <h2>Nueva relación</h2>
+      <form id="f-relacion">
+        <label>Origen <select name="origen" data-entidades required></select></label>
+        <label>Tipo de relación <select name="tipo_relacion" data-dominio="tipo_relacion" required></select></label>
+        <label>Destino <select name="destino" data-entidades required></select></label>
+        <label>Procedencia <select name="procedencia" data-dominio="procedencia" required></select></label>
+        <label>Observaciones <textarea name="observaciones" rows="2"></textarea></label>
+        <button type="submit" class="guardar">Guardar relación</button>
+      </form>
+    </section>
+
+    <!-- ================= REGISTROS Y EXPORTACIÓN ================= -->
+    <section id="p-registros" class="pantalla">
+      <h2>Registros en este teléfono</h2>
+      <label>¿Quién captura? <input id="capturista" placeholder="Tu nombre o clave"></label>
+      <div id="resumen"></div>
+      <button id="b-exportar" class="guardar">Exportar todo (.zip)</button>
+      <p class="aviso">Exportar no borra nada del teléfono. Guarda el .zip y pásalo a la computadora.</p>
+      <ul id="lista-registros"></ul>
+    </section>
+  </main>
+
+  <div id="mensaje" role="status"></div>
+  <script src="zip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
