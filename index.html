@@ -2,87 +2,175 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1f4e5f">
-  <title>Registro SES · prototipo 0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e4d2b">
+  <title>Registro SES</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="iconos/icono-192.png">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header>
-    <h1>Registro SES</h1>
-    <p id="estado-red" class="estado"></p>
-  </header>
+  <!-- Íconos: se dibujan una vez y se reutilizan con <use href="#i-…">.
+       Cada ficha busca un ícono llamado "i-" + su código; si existe, lo muestra. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><style>.t{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+    <!-- navegación -->
+    <symbol id="i-lugar" viewBox="0 0 24 24"><path class="t" d="M12 21s7-6 7-11.5a7 7 0 1 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-camara" viewBox="0 0 24 24"><path class="t" d="M3.5 8h3.5l2-2.5h6L17 8h3.5v11h-17z"/><circle class="t" cx="12" cy="13.2" r="3.3"/></symbol>
+    <symbol id="i-red" viewBox="0 0 24 24"><circle class="t" cx="6" cy="17" r="2.5"/><circle class="t" cx="18" cy="17" r="2.5"/><circle class="t" cx="12" cy="6" r="2.5"/><path class="t" d="M7.4 14.8l3.3-6.5M16.6 14.8l-3.3-6.5M8.5 17h7"/></symbol>
+    <symbol id="i-caja" viewBox="0 0 24 24"><path class="t" d="M3 7.5l9-4 9 4v9l-9 4-9-4zM3 7.5l9 4 9-4M12 11.5v9"/></symbol>
+    <symbol id="i-trayectoria" viewBox="0 0 24 24"><path class="t" d="M3 19h18M4 15l4.5-5 4 3L20 5"/><circle cx="20" cy="5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-bosque" viewBox="0 0 24 24"><path class="t" d="M8 20v-4M8 16l-4 0 4-6-3 0 3-5 3 5-3 0 4 6zM16 20v-3M13 17h6l-3-5z"/></symbol>
+    <symbol id="i-suelo" viewBox="0 0 24 24"><path class="t" d="M3 11c3-2 6 1 9-1s6-1 9 0M3 11v9h18v-9"/><circle cx="8" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="17" r="1" fill="currentColor"/><circle cx="17" cy="14" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-especie" viewBox="0 0 24 24"><path class="t" d="M4 15c2-5 6-7 10-7 3 0 5 2 6 4-1 2-3 4-6 4-2 0-3-1-4-2-2 2-4 3-6 1zM14 11.5v.1M7 19l2-3"/></symbol>
+    <symbol id="i-hoja" viewBox="0 0 24 24"><path class="t" d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></symbol>
+    <!-- medios -->
+    <symbol id="i-foto" viewBox="0 0 24 24"><use href="#i-camara"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect class="t" x="3" y="6.5" width="12.5" height="11" rx="2"/><path class="t" d="M15.5 10.5l5-3v9l-5-3z"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><rect class="t" x="9" y="3" width="6" height="11" rx="3"/><path class="t" d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path class="t" d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15.5h6M9 9h2"/></symbol>
+    <symbol id="i-nota_de_campo" viewBox="0 0 24 24"><path class="t" d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+    <symbol id="i-croquis" viewBox="0 0 24 24"><path class="t" d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-medicion" viewBox="0 0 24 24"><path class="t" d="M4 16a8 8 0 0 1 16 0M12 16l4-5M7 16H4M20 16h-3"/><circle cx="12" cy="16" r="1.3" fill="currentColor"/></symbol>
+    <!-- tipos de entidad -->
+    <symbol id="i-elemento_hidrico" viewBox="0 0 24 24"><path class="t" d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="i-infraestructura" viewBox="0 0 24 24"><path class="t" d="M3 9h7v6H3zM10 11h11M10 13h11M14 7v10M18 7v10"/></symbol>
+    <symbol id="i-asentamiento" viewBox="0 0 24 24"><path class="t" d="M3 20v-8l5-4 5 4v8zM13 20v-6l4-3 4 3v6M7 20v-4h2v4"/></symbol>
+    <symbol id="i-actor_comunitario" viewBox="0 0 24 24"><circle class="t" cx="8" cy="8" r="2.6"/><circle class="t" cx="16" cy="8" r="2.6"/><path class="t" d="M3.5 19a4.5 4.5 0 0 1 9 0M11.5 19a4.5 4.5 0 0 1 9 0"/></symbol>
+    <symbol id="i-actor_institucional" viewBox="0 0 24 24"><path class="t" d="M3 9l9-5 9 5zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></symbol>
+    <symbol id="i-actor_privado" viewBox="0 0 24 24"><path class="t" d="M3 20V10l5 3V10l5 3V6h3v14zM16 20h5V4h-3v7M7 17h2M11 17h2"/></symbol>
+    <symbol id="i-instrumento_normativo" viewBox="0 0 24 24"><path class="t" d="M6 3h12v18H6zM9 8h6M9 11.5h6M9 15h3"/><circle class="t" cx="15.5" cy="16.5" r="1.8"/></symbol>
+    <symbol id="i-proyecto_colectivo" viewBox="0 0 24 24"><path class="t" d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5zM7 21h10"/></symbol>
+    <symbol id="i-lugar_significativo" viewBox="0 0 24 24"><path class="t" d="M12 20s-7.5-4.5-7.5-10A4 4 0 0 1 12 7.5 4 4 0 0 1 19.5 10C19.5 15.5 12 20 12 20z"/></symbol>
+    <symbol id="i-otro" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <!-- amenazas -->
+    <symbol id="i-inundacion" viewBox="0 0 24 24"><path class="t" d="M5 11l5-4 5 4v3M3 17c2 0 2-1.5 4.5-1.5S10 17 12 17s2.5-1.5 4.5-1.5S19 17 21 17M3 20.5c2 0 2-1.5 4.5-1.5S10 20.5 12 20.5s2.5-1.5 4.5-1.5 2.5 1.5 4.5 1.5"/></symbol>
+    <symbol id="i-sequia" viewBox="0 0 24 24"><circle class="t" cx="12" cy="7" r="3"/><path class="t" d="M12 1.8v1.2M17.2 7h1.2M5.6 7h1.2M3 15h18M7 15l2 2.5-1 3M13 15l-1.5 2.5 2 3M17 15l1 3"/></symbol>
+    <symbol id="i-calor_extremo" viewBox="0 0 24 24"><path class="t" d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path class="t" d="M12 11v6M17 5h3M17 8.5h2"/></symbol>
+    <symbol id="i-helada" viewBox="0 0 24 24"><path class="t" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6.5l2.5-2M9.5 19.5l2.5-2 2.5 2"/></symbol>
+    <symbol id="i-granizo" viewBox="0 0 24 24"><path class="t" d="M7 13.5a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.5 1.5 3.3 3.3 0 0 1 0 6.5z"/><circle cx="8" cy="17.5" r="1.3" fill="currentColor"/><circle cx="12.5" cy="19.5" r="1.3" fill="currentColor"/><circle cx="16" cy="16.8" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-tormenta" viewBox="0 0 24 24"><path class="t" d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h8"/></symbol>
+    <symbol id="i-deslave" viewBox="0 0 24 24"><path class="t" d="M3 20h18L7 6 3 9zM11 13l2 1M14 16l2 .5"/><circle cx="17" cy="11" r="1.4" fill="currentColor"/><circle cx="19.5" cy="15" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-incendio" viewBox="0 0 24 24"><path class="t" d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9-1.5 2-2 3.5-2 5-1-1-1.5-2-1.5-3.5C8 9.5 6 12 6 15a6 6 0 0 0 6 6z"/></symbol>
+    <symbol id="i-hundimiento" viewBox="0 0 24 24"><path class="t" d="M3 9h7l2 3 2-3h7M3 9v2M21 9v2M12 14v6M9.5 17.5L12 20l2.5-2.5"/></symbol>
+    <symbol id="i-desabasto_agua" viewBox="0 0 24 24"><path class="t" d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11zM4 4l16 16"/></symbol>
+    <symbol id="i-otra" viewBox="0 0 24 24"><use href="#i-otro"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path class="t" d="M12 3.5L2.5 20h19zM12 10v4.5"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></symbol>
+  </svg>
 
-  <!-- Navegación entre pantallas -->
-  <nav>
-    <button data-pantalla="p-entidad" class="activa">Entidad</button>
-    <button data-pantalla="p-evidencia">Evidencia</button>
-    <button data-pantalla="p-relacion">Relación</button>
-    <button data-pantalla="p-registros">Registros</button>
-  </nav>
+  <header>
+    <div class="marca"><svg><use href="#i-hoja"/></svg> Registro SES</div>
+    <span id="estado-red" class="pastilla"></span>
+  </header>
 
   <main>
     <!-- ================= ENTIDAD ================= -->
     <section id="p-entidad" class="pantalla activa">
-      <h2>Nueva entidad</h2>
+      <h1>¿Qué hay en este lugar?</h1>
+      <p class="ayuda">Registra algo que existe en el territorio: un pozo, un comité, un decreto, un lugar con memoria.</p>
       <form id="f-entidad">
-        <label>Nombre <input name="nombre" required></label>
-        <label>Tipo de entidad <select name="tipo_entidad" data-dominio="tipo_entidad" required></select></label>
-        <label>Observaciones <textarea name="observaciones" rows="2"></textarea></label>
-        <fieldset class="ubicacion">
-          <legend>Ubicación</legend>
-          <select name="precision_ubicacion" data-dominio="precision_ubicacion" required></select>
-          <button type="button" class="b-gps">Tomar GPS</button>
+        <div class="tarjeta">
+          <label class="campo">Nombre <input name="nombre" required placeholder="Ej. Pozo de la comunidad"></label>
+        </div>
+        <div class="tarjeta">
+          <h2>Tipo</h2>
+          <div class="fichas mosaico" data-fichas="tipo_entidad" data-requerido></div>
+        </div>
+        <div class="tarjeta">
+          <h2>Ubicación</h2>
+          <div class="fichas" data-fichas="precision_ubicacion" data-requerido></div>
+          <button type="button" class="b-gps secundario"><svg><use href="#i-lugar"/></svg> Tomar GPS</button>
           <output class="coords">Sin coordenadas</output>
-        </fieldset>
+          <div class="localidad"></div>
+        </div>
+        <div class="tarjeta">
+          <label class="campo">Observaciones <textarea name="observaciones" rows="2" placeholder="Opcional"></textarea></label>
+        </div>
         <button type="submit" class="guardar">Guardar entidad</button>
       </form>
     </section>
 
     <!-- ================= EVIDENCIA ================= -->
     <section id="p-evidencia" class="pantalla">
-      <h2>Nueva evidencia</h2>
+      <h1>Registrar evidencia</h1>
       <form id="f-evidencia">
-        <!-- El consentimiento va primero: sin él, el resto del formulario no se activa -->
-        <fieldset class="etica">
-          <legend>Ética</legend>
-          <label>Consentimiento <select name="consentimiento" data-dominio="consentimiento" required></select></label>
-          <label>Acceso <select name="acceso" data-dominio="acceso" required></select></label>
-        </fieldset>
+        <div class="tarjeta paso etica">
+          <h2><span class="num">1</span> Consentimiento</h2>
+          <p class="ayuda">Primero, ¿hay permiso para registrar?</p>
+          <div class="fichas" data-fichas="consentimiento" data-requerido></div>
+          <h3>¿Quién podrá verla?</h3>
+          <div class="fichas" data-fichas="acceso" data-requerido></div>
+        </div>
 
         <fieldset id="resto-evidencia" disabled>
-          <label>Medio <select name="medio" data-dominio="medio" required></select></label>
-          <label>Archivo <input type="file" name="archivo"></label>
-          <p class="aviso" id="aviso-archivo"></p>
-          <label>Descripción <textarea name="descripcion" rows="2"></textarea></label>
-          <label>Procedencia <select name="procedencia" data-dominio="procedencia" required></select></label>
+          <div class="tarjeta paso">
+            <h2><span class="num">2</span> ¿Qué registras?</h2>
+            <div class="fichas mosaico" data-fichas="medio" data-requerido></div>
 
-          <fieldset>
-            <legend>Entidades a las que se refiere</legend>
-            <div id="lista-entidades" class="casillas"><em>Aún no hay entidades.</em></div>
-          </fieldset>
+            <!-- Foto, video y documento: el teléfono abre cámara o selector -->
+            <div id="zona-archivo" hidden>
+              <label class="boton-archivo secundario">
+                <svg><use href="#i-camara"/></svg> <span id="texto-archivo">Elegir archivo</span>
+                <input type="file" name="archivo" hidden>
+              </label>
+            </div>
 
-          <fieldset>
-            <legend>Escalas</legend>
-            <div class="casillas" data-casillas="escala"></div>
-          </fieldset>
+            <!-- Audio: grabadora propia de la app -->
+            <div id="zona-audio" hidden>
+              <button type="button" id="b-grabar" class="grabar">● Grabar</button>
+              <span id="tiempo-audio" class="tiempo">0:00</span>
+              <audio id="vista-audio" controls hidden></audio>
+              <label class="enlace">o elegir un audio guardado <input type="file" id="archivo-audio" accept="audio/*" hidden></label>
+            </div>
 
-          <fieldset class="ubicacion">
-            <legend>Ubicación de la captura</legend>
-            <select name="precision_ubicacion" data-dominio="precision_ubicacion" required></select>
-            <button type="button" class="b-gps">Tomar GPS</button>
+            <p class="aviso" id="aviso-archivo"></p>
+            <label class="campo">Descripción <textarea name="descripcion" rows="2" placeholder="¿Qué se ve, se oye o se lee?"></textarea></label>
+            <label class="campo">¿Cómo se obtuvo? <select name="procedencia" data-dominio="procedencia" required></select></label>
+          </div>
+
+          <div class="tarjeta paso">
+            <h2><span class="num">3</span> ¿Sobre qué?</h2>
+            <h3>Entidades</h3>
+            <div id="lista-entidades" class="fichas"><em>Aún no hay entidades.</em></div>
+            <h3>Escalas</h3>
+            <div class="fichas" data-fichas="escala" data-multiple></div>
+          </div>
+
+          <details class="tarjeta paso riesgo">
+            <summary><span class="num">4</span> <svg><use href="#i-alerta"/></svg> Riesgo climático <small>(si aplica)</small></summary>
+            <p class="ayuda">¿Esta evidencia documenta una amenaza? Puedes marcar varias.</p>
+            <div class="fichas mosaico" data-fichas="amenaza" data-multiple></div>
+            <div id="detalle-amenaza" hidden>
+              <h3>Intensidad</h3>
+              <div class="fichas" data-fichas="intensidad"></div>
+              <h3>¿Cómo se presenta en el tiempo?</h3>
+              <div class="fichas" data-fichas="temporalidad"></div>
+              <h3>Origen atribuido</h3>
+              <p class="ayuda">No se presupone que sea «natural».</p>
+              <div class="fichas" data-fichas="origen_amenaza"></div>
+              <label class="campo">¿Cuándo ocurrió? <input type="date" name="fecha_evento"></label>
+            </div>
+          </details>
+
+          <div class="tarjeta paso">
+            <h2><span class="num">5</span> ¿Dónde?</h2>
+            <div class="fichas" data-fichas="precision_ubicacion" data-requerido></div>
+            <button type="button" class="b-gps secundario"><svg><use href="#i-lugar"/></svg> Tomar GPS</button>
             <output class="coords">Sin coordenadas</output>
-          </fieldset>
+            <div class="localidad"></div>
+          </div>
 
-          <details>
-            <summary>Lectura preliminar (opcional)</summary>
-            <label>Componente <select name="componente" data-dominio="componente" data-opcional></select></label>
-            <label>Eje <select name="eje" data-dominio="eje" data-opcional></select></label>
-            <label>Sentido <select name="sentido" data-dominio="sentido" data-opcional></select></label>
-            <label>Códigos emergentes <textarea name="codigos_emergentes" rows="2" placeholder="Lo que el dominio aún no nombra"></textarea></label>
-            <label>Rol de quien lee <select name="rol_autor" data-dominio="rol_autor" data-opcional></select></label>
+          <details class="tarjeta paso">
+            <summary><span class="num">6</span> Lectura preliminar <small>(opcional)</small></summary>
+            <h3>Componente</h3>
+            <div class="fichas" data-fichas="componente"></div>
+            <h3>Eje</h3>
+            <div class="fichas" data-fichas="eje"></div>
+            <h3>Sentido</h3>
+            <div class="fichas" data-fichas="sentido"></div>
+            <label class="campo">Códigos emergentes <textarea name="codigos_emergentes" rows="2" placeholder="Lo que los dominios aún no nombran"></textarea></label>
+            <h3>¿Desde dónde lees?</h3>
+            <div class="fichas" data-fichas="rol_autor"></div>
           </details>
 
           <button type="submit" class="guardar">Guardar evidencia</button>
@@ -92,27 +180,100 @@
 
     <!-- ================= RELACIÓN ================= -->
     <section id="p-relacion" class="pantalla">
-      <h2>Nueva relación</h2>
+      <h1>¿Cómo se vinculan?</h1>
+      <p class="ayuda">Lee la relación como una frase: <em>origen → vínculo → destino</em>.</p>
       <form id="f-relacion">
-        <label>Origen <select name="origen" data-entidades required></select></label>
-        <label>Tipo de relación <select name="tipo_relacion" data-dominio="tipo_relacion" required></select></label>
-        <label>Destino <select name="destino" data-entidades required></select></label>
-        <label>Procedencia <select name="procedencia" data-dominio="procedencia" required></select></label>
-        <label>Observaciones <textarea name="observaciones" rows="2"></textarea></label>
+        <div class="tarjeta">
+          <label class="campo">Origen <select name="origen" data-entidades required></select></label>
+          <h2>Vínculo</h2>
+          <div class="fichas" data-fichas="tipo_relacion" data-requerido></div>
+          <label class="campo">Destino <select name="destino" data-entidades required></select></label>
+          <p id="frase-relacion" class="frase"></p>
+        </div>
+        <div class="tarjeta">
+          <label class="campo">¿Cómo se sabe? <select name="procedencia" data-dominio="procedencia" required></select></label>
+          <label class="campo">Observaciones <textarea name="observaciones" rows="2" placeholder="Opcional"></textarea></label>
+        </div>
         <button type="submit" class="guardar">Guardar relación</button>
       </form>
     </section>
 
-    <!-- ================= REGISTROS Y EXPORTACIÓN ================= -->
+    <!-- ================= TRAYECTORIAS ================= -->
+    <section id="p-trayectorias" class="pantalla">
+      <h1>Trayectorias</h1>
+      <p class="ayuda">Un seguimiento es un indicador aplicado de un cuerpo a otro. Cada observación fechada suma un punto a su trayectoria.</p>
+
+      <details class="tarjeta" id="nuevo-seguimiento">
+        <summary><svg><use href="#i-trayectoria"/></svg> Nuevo seguimiento</summary>
+        <form id="f-seguimiento">
+          <h3>Familia</h3>
+          <div class="fichas" data-fichas="familia"></div>
+          <label class="campo">Indicador <select name="indicador" required><option value="">— elige una familia —</option></select></label>
+          <div id="info-indicador" class="info" hidden></div>
+          <label class="campo">Cuerpo de origen <select name="cuerpo_origen" data-entidades required></select></label>
+          <label class="campo">Cuerpo afectado <select name="cuerpo_afectado" data-entidades required></select></label>
+          <p id="frase-seguimiento" class="frase"></p>
+          <h3>Componente para este cuerpo afectado</h3>
+          <div class="fichas" data-fichas="componente" data-requerido></div>
+          <h3>Eje</h3>
+          <div class="fichas" data-fichas="eje" data-requerido></div>
+          <label class="campo">Justificación <textarea name="justificacion" rows="2" placeholder="Ej. la colonia bebe de pozos del acuífero"></textarea></label>
+          <button type="submit" class="guardar">Guardar seguimiento</button>
+        </form>
+      </details>
+
+      <div id="lista-seguimientos"></div>
+    </section>
+
+    <!-- ================= REGISTROS ================= -->
     <section id="p-registros" class="pantalla">
-      <h2>Registros en este teléfono</h2>
-      <label>¿Quién captura? <input id="capturista" placeholder="Tu nombre o clave"></label>
-      <div id="resumen"></div>
+      <h1>En este teléfono</h1>
+      <div id="resumen" class="contadores"></div>
+      <div class="tarjeta">
+        <label class="campo">¿Quién captura? <input id="capturista" placeholder="Tu nombre o clave"></label>
+      </div>
       <button id="b-exportar" class="guardar">Exportar todo (.zip)</button>
-      <p class="aviso">Exportar no borra nada del teléfono. Guarda el .zip y pásalo a la computadora.</p>
+      <p class="ayuda">Exportar no borra nada. Pasa el .zip a la computadora e impórtalo a la base.</p>
       <ul id="lista-registros"></ul>
     </section>
   </main>
+
+  <dialog id="hoja-observacion">
+    <form id="f-observacion" method="dialog">
+      <h2 id="titulo-observacion">Nueva observación</h2>
+      <p id="sub-observacion" class="ayuda"></p>
+      <label class="campo">Fecha <input type="date" name="fecha" required></label>
+      <div id="campo-valor"></div>
+      <h3>¿Quién produjo el dato?</h3>
+      <div class="fichas" data-fichas="tipo_fuente" data-requerido></div>
+      <div id="consentimiento-obs" hidden>
+        <h3>Consentimiento del testimonio</h3>
+        <div class="fichas" data-fichas="consentimiento"></div>
+      </div>
+      <h3>Confianza</h3>
+      <div class="fichas" data-fichas="confianza" data-requerido></div>
+      <details>
+        <summary>Evento asociado <small>(opcional)</small></summary>
+        <div class="fichas" data-fichas="amenaza"></div>
+        <label class="campo">Otro evento <input name="evento_texto" placeholder="Ej. denuncia, corte, asamblea"></label>
+      </details>
+      <label class="campo">Fuente <input name="fuente" placeholder="Institución, documento o enlace"></label>
+      <label class="campo">Nota <textarea name="nota" rows="2" placeholder="Incluye lo afectivo o testimonial"></textarea></label>
+      <div class="botones-hoja">
+        <button type="button" id="b-cancelar-obs" class="secundario">Cancelar</button>
+        <button type="submit" class="guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Navegación inferior: al alcance del pulgar -->
+  <nav>
+    <button data-pantalla="p-entidad" class="activa"><svg><use href="#i-lugar"/></svg>Entidad</button>
+    <button data-pantalla="p-evidencia"><svg><use href="#i-camara"/></svg>Evidencia</button>
+    <button data-pantalla="p-relacion"><svg><use href="#i-red"/></svg>Relación</button>
+    <button data-pantalla="p-trayectorias"><svg><use href="#i-trayectoria"/></svg>Trayectorias</button>
+    <button data-pantalla="p-registros"><svg><use href="#i-caja"/></svg>Registros</button>
+  </nav>
 
   <div id="mensaje" role="status"></div>
   <script src="zip.js"></script>

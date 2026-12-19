@@ -4,7 +4,7 @@
    IMPORTANTE: cada vez que cambies cualquier archivo de la app, sube el número
    de VERSION para que los teléfonos descarguen la nueva copia. */
 
-const VERSION = "ses-campo-v0.1.1";
+const VERSION = "ses-campo-v0.4.0";
 const ARCHIVOS = [
   "./",
   "index.html",
@@ -12,6 +12,7 @@ const ARCHIVOS = [
   "app.js",
   "zip.js",
   "dominios_v0.json",
+  "indicadores_v0.json",
   "manifest.webmanifest",
   "iconos/icono-192.png",
   "iconos/icono-512.png",

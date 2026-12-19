@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.3",
   "fecha": "2026-12-18",
   "nota": "Dominios del prototipo 0. Cada código (izquierda) es lo que se guarda; la etiqueta (derecha) es lo que se muestra. Cambiar una etiqueta es seguro; cambiar o borrar un código exige subir la versión.",
   "dominios": {
@@ -29,7 +29,7 @@
       }
     },
     "tipo_entidad": {
-      "descripcion": "Qué existe en el territorio",
+      "descripcion": "Qué existe en el territorio (en trayectorias se le llama «cuerpo»)",
       "valores": {
         "elemento_hidrico": "Elemento hídrico (pozo, manantial, arroyo, bordo)",
         "infraestructura": "Infraestructura (red, planta, presa, pipa)",
@@ -40,6 +40,9 @@
         "instrumento_normativo": "Instrumento normativo (decreto, veda, concesión, plan)",
         "proyecto_colectivo": "Proyecto colectivo (huerto, captación, defensa territorial)",
         "lugar_significativo": "Lugar significativo (carga afectiva, ritual, memoria)",
+        "bosque": "Bosque o vegetación (bosque, matorral, pastizal)",
+        "suelo": "Suelo (parcela, ladera, banco de material)",
+        "especie": "Especie (flora o fauna)",
         "otro": "Otro (describir en observaciones)"
       }
     },
@@ -122,6 +125,7 @@
       "valores": {
         "precisa": "Precisa (GPS)",
         "difuminada": "Difuminada a propósito",
+        "por_localidad": "Por localidad (sin GPS)",
         "sin_ubicacion": "Sin ubicación"
       }
     },
@@ -141,6 +145,190 @@
         "campo_preliminar": "Campo (preliminar)",
         "escritorio": "Escritorio"
       }
+    },
+    "amenaza": {
+      "descripcion": "Amenaza documentada por la evidencia",
+      "valores": {
+        "inundacion": "Inundación",
+        "sequia": "Sequía",
+        "calor_extremo": "Calor extremo",
+        "helada": "Helada u ola de frío",
+        "granizo": "Granizo",
+        "tormenta": "Tormenta o viento fuerte",
+        "deslave": "Deslave o remoción en masa",
+        "incendio": "Incendio",
+        "hundimiento": "Hundimiento del suelo (subsidencia)",
+        "desabasto_agua": "Desabasto de agua",
+        "otra": "Otra (describir en descripción)"
+      }
+    },
+    "intensidad": {
+      "descripcion": "Intensidad percibida o medida",
+      "valores": {
+        "leve": "Leve",
+        "moderada": "Moderada",
+        "severa": "Severa"
+      }
+    },
+    "temporalidad": {
+      "descripcion": "Cómo se presenta en el tiempo",
+      "valores": {
+        "evento_puntual": "Evento puntual",
+        "recurrente": "Recurrente o estacional",
+        "progresiva": "Progresiva (cambio lento)"
+      }
+    },
+    "origen_amenaza": {
+      "descripcion": "Origen atribuido a la amenaza (no se presupone «natural»)",
+      "valores": {
+        "climatico": "Hidrometeorológico o climático",
+        "antropico": "Antrópico",
+        "socionatural": "Socionatural (mixto)",
+        "por_determinar": "Por determinar"
+      }
+    },
+    "familia": {
+      "descripcion": "Familia de indicadores de trayectoria",
+      "valores": {
+        "F1": "F1 Presión (intensidad, frecuencia, duración)",
+        "F2": "F2 Dependencia y redundancia",
+        "F3": "F3 Tiempo de recuperación",
+        "F4": "F4 Desfase entre señal y respuesta",
+        "F5": "F5 Organización y continuidad colectiva"
+      }
+    },
+    "direccion": {
+      "descripcion": "Cómo se lee el aumento del valor",
+      "valores": {
+        "mas_es_peor": "Más es peor",
+        "mas_es_mejor": "Más es mejor",
+        "ambigua": "Ambigua (requiere variable complementaria)",
+        "por_definir": "Por definir"
+      }
+    },
+    "tipo_fuente": {
+      "descripcion": "Quién produjo el dato",
+      "valores": {
+        "oficial": "Oficial",
+        "comunitaria": "Comunitaria",
+        "propia": "Propia",
+        "testimonial": "Testimonial"
+      }
+    },
+    "confianza": {
+      "descripcion": "Confianza en la observación",
+      "valores": {
+        "alta": "Alta",
+        "media": "Media",
+        "baja": "Baja"
+      }
+    },
+    "pais": {
+      "descripcion": "País (América Latina y el Caribe)",
+      "valores": {
+        "AR": "Argentina",
+        "BO": "Bolivia",
+        "BR": "Brasil",
+        "CL": "Chile",
+        "CO": "Colombia",
+        "CR": "Costa Rica",
+        "CU": "Cuba",
+        "EC": "Ecuador",
+        "SV": "El Salvador",
+        "GT": "Guatemala",
+        "HN": "Honduras",
+        "MX": "México",
+        "NI": "Nicaragua",
+        "PA": "Panamá",
+        "PY": "Paraguay",
+        "PE": "Perú",
+        "PR": "Puerto Rico",
+        "DO": "República Dominicana",
+        "UY": "Uruguay",
+        "VE": "Venezuela"
+      }
     }
+  },
+  "divisiones": {
+    "MX": [
+      "Estado",
+      "Municipio"
+    ],
+    "AR": [
+      "Provincia",
+      "Departamento o partido"
+    ],
+    "BO": [
+      "Departamento",
+      "Municipio"
+    ],
+    "BR": [
+      "Estado",
+      "Município"
+    ],
+    "CL": [
+      "Región",
+      "Comuna"
+    ],
+    "CO": [
+      "Departamento",
+      "Municipio"
+    ],
+    "CR": [
+      "Provincia",
+      "Cantón"
+    ],
+    "CU": [
+      "Provincia",
+      "Municipio"
+    ],
+    "EC": [
+      "Provincia",
+      "Cantón"
+    ],
+    "SV": [
+      "Departamento",
+      "Municipio"
+    ],
+    "GT": [
+      "Departamento",
+      "Municipio"
+    ],
+    "HN": [
+      "Departamento",
+      "Municipio"
+    ],
+    "NI": [
+      "Departamento",
+      "Municipio"
+    ],
+    "PA": [
+      "Provincia",
+      "Distrito"
+    ],
+    "PY": [
+      "Departamento",
+      "Distrito"
+    ],
+    "PE": [
+      "Departamento",
+      "Provincia"
+    ],
+    "PR": [
+      "Región",
+      "Municipio"
+    ],
+    "DO": [
+      "Provincia",
+      "Municipio"
+    ],
+    "UY": [
+      "Departamento",
+      "Municipio"
+    ],
+    "VE": [
+      "Estado",
+      "Municipio"
+    ]
   }
 }
